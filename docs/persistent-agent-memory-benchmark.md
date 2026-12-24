@@ -49,6 +49,20 @@ Use synthetic tasks and explicit ground truth:
 
 A run with a failed acceptance check does not count as a success merely because it used fewer tokens.
 
+## Code graphs: compare against memory, not just plain search
+
+We also ran 32 paid model arms across eight different tasks. Each task had four arms: ordinary search, project memory, a local AST-derived code map, and memory plus that map. The model and acceptance criteria were held constant within each task; the synthetic edit and read-only SDK batches used different effort settings. The map indexed symbols, imports and calls, not compiler-resolved references.
+
+| Batch | Memory only | Memory + code map | What the checks showed |
+|---|---:|---:|---|
+| Three synthetic code-edit tasks | 9,797 tokens | 8,591 tokens | More complete task coverage with the map, but the graph-based refund edit failed 16 additional signed-input regression cases. |
+| Three read-only SDK contract questions; optional map tool | 17,765 tokens | 22,414 tokens | Both passed all 26 contract checks; the model chose the map in only one task. |
+| Two new SDK questions with a compact preselected map | 6,428 tokens | 7,441 tokens | Both passed all 17 checks. The extra map cost tokens without improving accuracy. |
+
+These are internal measurements on a small, deliberately varied set, not a population-wide benchmark and not a test of a particular third-party graph database. They suggest a practical rule: use a map when dependency navigation is likely to save more than its retrieval and context overhead. Preserve independent behavioral acceptance tests. A graph may tell you where a function lives; it does not, by itself, prove that all of its edge-case contracts were preserved.
+
+For an incremental graph feature, **memory alone is the baseline to beat**, not just an agent that repeatedly reads and searches files.
+
 ## Feedback
 
 Which baseline and failure cases would you add? The goal is a reproducible way to distinguish useful project continuity from simply sending fewer tokens.
