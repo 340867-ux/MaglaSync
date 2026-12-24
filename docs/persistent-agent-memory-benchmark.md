@@ -68,3 +68,5 @@ For an incremental graph feature, **memory alone is the baseline to beat**, not 
 Which baseline and failure cases would you add? The goal is a reproducible way to distinguish useful project continuity from simply sending fewer tokens.
 
 Project information: https://mem.magla.ru/en
+
+Official MCP Registry: [ru.magla.mem/memory (1.0.3)](https://registry.modelcontextprotocol.io/v0.1/servers?search=ru.magla.mem%2Fmemory). This record lists the hosted Streamable HTTP endpoint; the Registry does not certify individual client integrations. For connection instructions, see the [public MCP guide](https://mem.magla.ru/ru/docs/remote-mcp).
